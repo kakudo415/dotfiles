@@ -10,12 +10,6 @@ let
     text = builtins.readFile ./claude-code-statusline.sh;
   };
 
-  subagentStatusLineScript = pkgs.writeShellApplication {
-    name = "claude-code-subagent-statusline";
-    runtimeInputs = [ pkgs.jq ];
-    text = builtins.readFile ./claude-code-subagent-statusline.sh;
-  };
-
   claudeCodeSettings = {
     cleanupPeriodDays = 1825; # 5 years
     attribution = {
@@ -63,10 +57,6 @@ let
     statusLine = {
       type = "command";
       command = lib.getExe statusLineScript;
-    };
-    subagentStatusLine = {
-      type = "command";
-      command = lib.getExe subagentStatusLineScript;
     };
     outputStyle = "Concise";
     tui = "fullscreen";
