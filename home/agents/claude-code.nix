@@ -77,7 +77,6 @@ in
     mutableSettings = true;
     settings = claudeCodeSettings;
     context = ./PROMPT.md;
-    skills.delegate = ./skills/delegate/SKILL.md;
   };
 
   home = {
